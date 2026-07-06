@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Estoque</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="header">
+        <h1>Criar produto</h1>
+    </header>
+
+    <div id="product-container"></div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Gestão de Estoque. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="../js/product.create.js"></script>
+    <script type="module">
+        documentReady(() => initProductForm('product-container'));
+    </script>
+</body>
+</html>
