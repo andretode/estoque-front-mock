@@ -120,16 +120,22 @@ export const ProductService = {
   },
 
   getProductDataFromForm() {
+    const id = document.getElementById('product-id')?.value;
     const nome = document.getElementById('product-name').value;
     const preco = parseFloat(document.getElementById('product-price').value);
     const quantidade = parseInt(document.getElementById('product-stock').value, 10);
-    return { nome, preco, quantidade };
+    return { id, nome, preco, quantidade };
   },
 
   async saveProduct() {
     const productData = this.getProductDataFromForm();
     try {
-      await apiService.post('/products', productData);
+      if(productData.id){
+        await apiService.put(`/products/${productData.id}`, productData);
+      } else {
+        const { id, ...productDataSemId } = productData;
+        await apiService.post('/products', productDataSemId);
+      }
       alert('Produto salvo com sucesso!');
       window.location.href = 'product.list.html';
     } catch (error) {
