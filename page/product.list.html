@@ -27,9 +27,9 @@
         </div>
     </footer>
 
-    <script type="module" src="../js/product.list.js"></script>
     <script type="module">
-        documentReady(() => loadProducts('products-grid'));
+        import { ProductService } from '../js/product.service.js';
+        documentReady(() => ProductService.loadProducts('products-grid'));
     </script>
 </body>
 </html>

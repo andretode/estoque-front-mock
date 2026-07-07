@@ -19,9 +19,9 @@
         </div>
     </footer>
 
-    <script type="module" src="../js/product.create.js"></script>
     <script type="module">
-        documentReady(() => initProductForm('product-container'));
+        import { ProductService } from '../js/product.service.js';
+        documentReady(() => ProductService.initProductForm('product-container'));
     </script>
 </body>
 </html>
