@@ -39,7 +39,7 @@ export const ProductService = {
     }
   },
 
-  renderCreateProductForm(containerId) {
+  renderCreateProduct(containerId) {
     const containerElement = document.getElementById(containerId);
     if (!containerElement) {
       console.error(`Elemento com ID "${containerId}" não encontrado.`);
@@ -69,7 +69,7 @@ export const ProductService = {
       </main>`
   },
 
-  renderEditProductForm(product, containerElement) {
+  renderEditProduct(product, containerElement) {
     containerElement.innerHTML += `
       <main class="container">
         <div class="card">
@@ -106,7 +106,7 @@ export const ProductService = {
 
     try {
       const product = await apiService.get(`/products/${id}`);
-      this.renderEditProductForm(product, containerElement);
+      this.renderEditProduct(product, containerElement);
     } catch (error) {
       containerElement.innerHTML = `
       <main class="container">
