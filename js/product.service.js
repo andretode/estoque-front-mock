@@ -2,6 +2,7 @@ import { apiService } from './api.js';
 import { escapeHtml, formatCurrency } from './utils.js';
 
 export const ProductService = {
+
   renderProductList(products, containerElement) {
     if (!Array.isArray(products) || products.length === 0) {
       containerElement.innerHTML = '<p class="lots-grid__empty">Nenhum produto disponível no momento.</p>';
@@ -23,7 +24,7 @@ export const ProductService = {
     });
   },
 
-  async loadProducts(containerId) {
+  async loadProductList(containerId) {
     const containerElement = document.getElementById(containerId);
     if (!containerElement) {
       console.error(`Elemento com ID "${containerId}" não encontrado.`);
