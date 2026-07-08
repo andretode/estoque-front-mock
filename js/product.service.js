@@ -39,7 +39,7 @@ export const ProductService = {
     }
   },
 
-  renderProductFormCreate(containerId) {
+  renderCreateProductForm(containerId) {
     const containerElement = document.getElementById(containerId);
     if (!containerElement) {
       console.error(`Elemento com ID "${containerId}" não encontrado.`);
@@ -69,7 +69,7 @@ export const ProductService = {
       </main>`
   },
 
-  renderProductFormEdit(product, containerElement) {
+  renderEditProductForm(product, containerElement) {
     containerElement.innerHTML += `
       <main class="container">
         <div class="card">
@@ -106,7 +106,7 @@ export const ProductService = {
 
     try {
       const product = await apiService.get(`/products/${id}`);
-      this.renderProductFormEdit(product, containerElement);
+      this.renderEditProductForm(product, containerElement);
     } catch (error) {
       containerElement.innerHTML = `
       <main class="container">
@@ -143,7 +143,8 @@ export const ProductService = {
     if (confirm('Tem certeza de que deseja cancelar a edição? As alterações não salvas serão perdidas.')) {
       window.location.href = 'product.list.html';
     }
-  }
+  },
+  
 };
 
 window.ProductService = ProductService;
