@@ -3,7 +3,7 @@ import { escapeHtml, formatCurrency } from './utils.js';
 
 export const ProductService = {
 
-  renderProductList(products, containerElement) {
+  renderListProduct(products, containerElement) {
     if (!Array.isArray(products) || products.length === 0) {
       containerElement.innerHTML = '<p class="lots-grid__empty">Nenhum produto disponível no momento.</p>';
       return;
@@ -24,7 +24,7 @@ export const ProductService = {
     });
   },
 
-  async loadProductList(containerId) {
+  async loadListProduct(containerId) {
     const containerElement = document.getElementById(containerId);
     if (!containerElement) {
       console.error(`Elemento com ID "${containerId}" não encontrado.`);
@@ -33,7 +33,7 @@ export const ProductService = {
 
     try {
       const products = await apiService.get("/products");
-      this.renderProductList(products, containerElement);
+      this.renderListProduct(products, containerElement);
     } catch (error) {
       console.error('Erro ao carregar produtos:', error);
     }
