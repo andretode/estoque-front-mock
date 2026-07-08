@@ -2,7 +2,7 @@ import { apiService } from './api.js';
 import { escapeHtml, formatCurrency } from './utils.js';
 
 export const ProductService = {
-  renderProducts(products, containerElement) {
+  renderProductList(products, containerElement) {
     if (!Array.isArray(products) || products.length === 0) {
       containerElement.innerHTML = '<p class="lots-grid__empty">Nenhum produto disponível no momento.</p>';
       return;
@@ -32,18 +32,13 @@ export const ProductService = {
 
     try {
       const products = await apiService.get("/products");
-      this.renderProducts(products, containerElement);
+      this.renderProductList(products, containerElement);
     } catch (error) {
       console.error('Erro ao carregar produtos:', error);
     }
   },
 
-  async deleteProduct(productId) {
-    alert('Implementar a função de exclusão de produto com ID: ' + productId);
-    //implemetar o codigo
-  },
-
-  initProductForm(containerId) {
+  renderProductFormCreate(containerId) {
     const containerElement = document.getElementById(containerId);
     if (!containerElement) {
       console.error(`Elemento com ID "${containerId}" não encontrado.`);
@@ -73,7 +68,7 @@ export const ProductService = {
       </main>`
   },
 
-  renderProduct(product, containerElement) {
+  renderProductFormEdit(product, containerElement) {
     containerElement.innerHTML += `
       <main class="container">
         <div class="card">
@@ -110,7 +105,7 @@ export const ProductService = {
 
     try {
       const product = await apiService.get(`/products/${id}`);
-      this.renderProduct(product, containerElement);
+      this.renderProductFormEdit(product, containerElement);
     } catch (error) {
       containerElement.innerHTML = `
       <main class="container">
@@ -119,7 +114,7 @@ export const ProductService = {
     }
   },
 
-  getProductDataFromForm() {
+  getProductFromForm() {
     const id = document.getElementById('product-id')?.value;
     const nome = document.getElementById('product-name').value;
     const preco = parseFloat(document.getElementById('product-price').value);
@@ -128,7 +123,7 @@ export const ProductService = {
   },
 
   async saveProduct() {
-    const productData = this.getProductDataFromForm();
+    const productData = this.getProductFromForm();
     try {
       if(productData.id){
         await apiService.put(`/products/${productData.id}`, productData);
